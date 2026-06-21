@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка {{ warranty.id }}</title>
+  <style>
+    :root { --blue:#5A0015; --dark:#35000D; --ink:#160006; --cyan:#A83A4F; --gold:#D9A441; --bg:#FBF7F5; --text:#241316; --muted:#7A6265; --border:#E6D5D3; --ok:#0F9F6E; --bad:#DC2626; --warn:#9A5F12; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+    a { color:var(--blue); font-weight:900; text-decoration:none; }
+    .wrap { width:min(1280px,calc(100% - 32px)); margin:0 auto; }
+    header { background:linear-gradient(135deg,var(--ink),var(--dark)); border-bottom:1px solid rgba(168,58,79,.24); color:white; }
+    .top { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:12px 0; }
+    .crumb { color:rgba(255,255,255,.62); font-size:13px; margin-bottom:4px; }
+    .crumb a { color:var(--gold); }
+    h1 { margin:0; font-size:22px; }
+    .layout { display:grid; grid-template-columns:minmax(0,1.25fr) 420px; gap:18px; padding:20px 0 34px; align-items:start; }
+    .stack { display:grid; gap:16px; }
+    .card { background:white; border:1px solid var(--border); border-radius:14px; padding:18px; box-shadow:0 18px 40px rgba(90,0,21,.06); }
+    .card h2 { margin:0 0 14px; font-size:17px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .field { padding:12px; border:1px solid var(--border); border-radius:10px; background:#FCF8F7; }
+    .label { color:var(--muted); font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.03em; }
+    .value { margin-top:4px; font-weight:900; overflow-wrap:anywhere; }
+    .status { display:inline-flex; border-radius:999px; padding:8px 10px; font-size:12px; font-weight:900; }
+    .status.submitted,.status.review { background:#FFFBEB; color:var(--warn); }
+    .status.approved { background:#F0FDF4; color:var(--ok); }
+    .status.rejected { background:#FFF1F2; color:var(--bad); }
+    img { width:100%; display:block; border-radius:10px; border:1px solid var(--border); background:#FCF8F7; }
+    textarea { width:100%; min-height:112px; border:1px solid var(--border); border-radius:10px; padding:12px; font:inherit; resize:vertical; }
+    textarea:focus { outline:3px solid rgba(90,0,21,.14); border-color:var(--blue); }
+    .buttons { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+    button,.filelink,.logout { min-height:46px; border-radius:10px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; padding:0 14px; cursor:pointer; }
+    button { border:0; color:white; }
+    .approve { background:var(--dark); }
+    .reject { background:var(--bad); }
+    .filelink,.logout { border:1px solid var(--border); background:white; color:var(--text); }
+    header .logout { border-color:rgba(255,255,255,.18); color:white; background:rgba(255,255,255,.08); }
+    .note { padding:12px; border-radius:10px; background:#FFFBEB; color:#92400E; font-weight:800; line-height:1.4; }
+    .audit { display:grid; gap:10px; }
+    .audit-item { padding:12px; border:1px solid var(--border); border-radius:10px; background:#FCF8F7; }
+    .audit-title { font-weight:900; }
+    .audit-meta { color:var(--muted); font-size:13px; margin-top:4px; }
+    @media (max-width:980px) { .layout { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <div class="crumb"><a href="/admin">Заявки</a> / {{ warranty.id }}</div>
+        <h1>{{ warranty.product_name }}</h1>
+      </div>
+      <a class="logout" href="/admin/logout">Выйти</a>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <section class="stack">
+      <div class="card">
+        <h2>Проверка заявки</h2>
+        <div class="grid">
+          <div class="field"><div class="label">Статус</div><div class="value"><span class="status {{ warranty.status.value }}">{{ {"submitted":"Новая","review":"На проверке","approved":"Одобрена","rejected":"Отклонена"}[warranty.status.value] }}</span></div></div>
+          <div class="field"><div class="label">Создано</div><div class="value">{{ warranty.created_at.strftime("%d.%m.%Y %H:%M") if warranty.created_at else "" }}</div></div>
+          <div class="field"><div class="label">Покупатель</div><div class="value">{{ warranty.user.full_name }}</div></div>
+
+          <div class="field"><div class="label">Email</div><div class="value">{{ warranty.user.email or "не указан" }}</div></div>
+          <div class="field"><div class="label">Город клиента</div><div class="value">{{ warranty.user.city or "не указан" }}</div></div>
+          <div class="field"><div class="label">Категория</div><div class="value">{{ warranty.product_name }}</div></div>
+          <div class="field"><div class="label">Артикул</div><div class="value">{{ warranty.serial_number }}</div></div>
+          <div class="field"><div class="label">Marketplace</div><div class="value">{{ warranty.marketplace }}</div></div>
+          <div class="field"><div class="label">Город покупки</div><div class="value">{{ warranty.purchase_city }}</div></div>
+          {% if warranty.warranty_number %}<div class="field"><div class="label">Номер гарантии</div><div class="value">{{ warranty.warranty_number }}</div></div>{% endif %}
+          {% if warranty.expires_at %}<div class="field"><div class="label">Действует до</div><div class="value">{{ warranty.expires_at }}</div></div>{% endif %}
+          {% if warranty.rejection_reason %}<div class="field"><div class="label">Причина отказа</div><div class="value">{{ warranty.rejection_reason }}</div></div>{% endif %}
+        </div>
+      </div>
+      <div class="card">
+        <h2>История решений</h2>
+        <div class="audit">
+          {% for event in warranty.audit_events|sort(attribute="created_at", reverse=true) %}
+            <div class="audit-item">
+              <div class="audit-title">{{ event.from_status or "new" }} → {{ event.to_status }}</div>
+              <div class="audit-meta">{{ event.created_at.strftime("%d.%m.%Y %H:%M") if event.created_at else "" }} · {{ event.admin.username if event.admin else "system" }}</div>
+              {% if event.note %}<div class="audit-meta">{{ event.note }}</div>{% endif %}
+            </div>
+          {% else %}
+            <div class="note">Решений по заявке еще не было.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    <aside class="stack">
+      <div class="card">
+        <h2>Скриншот отзыва</h2>
+        {% if warranty.review_file_id %}
+          <a href="/admin/files/{{ warranty.review_file_id }}" target="_blank" rel="noreferrer"><img src="/admin/files/{{ warranty.review_file_id }}" alt="Скриншот отзыва"></a>
+        {% elif warranty.review_screenshot_url %}
+          <a href="{{ warranty.review_screenshot_url }}" target="_blank" rel="noreferrer"><img src="{{ warranty.review_screenshot_url }}" alt="Скриншот отзыва"></a>
+        {% else %}
+          <div class="note">Скриншот отзыва не прикреплен.</div>
+        {% endif %}
+      </div>
+      <div class="card">
+        <h2>PDF-талон</h2>
+        {% if warranty.certificate_file_id %}
+          <a class="filelink" href="/admin/files/{{ warranty.certificate_file_id }}" target="_blank" rel="noreferrer">Открыть PDF</a>
+        {% else %}
+          <div class="note">PDF создается автоматически после одобрения.</div>
+        {% endif %}
+      </div>
+      <div class="card">
+        <h2>Решение</h2>
+        <form method="post">
+          <textarea name="note" placeholder="Комментарий для клиента или причина отказа">{{ warranty.rejection_reason or warranty.note or "" }}</textarea>
+          <div class="buttons">
+            <button class="approve" type="submit" formaction="/admin/warranties/{{ warranty.id }}/approve">Одобрить</button>
+            <button class="reject" type="submit" formaction="/admin/warranties/{{ warranty.id }}/reject">Отклонить</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Цифровая гарантия Tommy Ariko">
+  <meta name="google-signin-client_id" content="901395088976-ecrgn6jm78oedr98mopj17tbq32lvcbm.apps.googleusercontent.com">
+  <meta name="theme-color" content="#35000D">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Tommy Ariko">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Tommy Ariko Warranty</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #160006;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .boot {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(90, 0, 21, .35), transparent 40%),
+        linear-gradient(135deg, #160006 0%, #35000D 58%, #5A0015 100%);
+      color: #FFFFFF;
+    }
+
+    .boot-card {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+    }
+
+    .boot-mark {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid rgba(255, 255, 255, .18);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .25);
+    }
+
+    .boot-mark svg {
+      width: 38px;
+      height: 38px;
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, .25));
+    }
+
+    .boot-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      opacity: .95;
+    }
+
+    .boot-sub {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      opacity: .55;
+    }
+
+    .boot-line {
+      width: 120px;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .12);
+      margin-top: 4px;
+    }
+
+    .boot-line::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 100%;
+      border-radius: inherit;
+      background: rgba(255, 255, 255, .65);
+      animation: boot-slide 1.15s ease-in-out infinite;
+    }
+
+    @keyframes boot-slide {
+      0% { transform: translateX(-48px); }
+      50% { transform: translateX(120px); }
+      100% { transform: translateX(120px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="boot" aria-label="Загрузка Tommy Ariko">
+    <div class="boot-card">
+      <div class="boot-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M10 15.5l-3.5-3.5 1.41-1.41L10 12.67l5.59-5.59L17 8.5l-7 7z" fill="rgba(255,255,255,.85)" stroke="none"/></svg>
+      </div>
+      <h1 class="boot-title">ARIKO</h1>
+      <p class="boot-sub">Цифровая гарантия</p>
+      <div class="boot-line"></div>
+    </div>
+  </div>
+  <script>
+    function removeBoot() {
+      var boot = document.querySelector('.boot');
+      if (boot) {
+        boot.remove();
+      }
+    }
+
+    window.addEventListener('flutter-first-frame', removeBoot);
+    window.addEventListener('load', function () {
+      var observer = new MutationObserver(function () {
+        if (document.querySelector('flt-glass-pane, flutter-view')) {
+          removeBoot();
+          observer.disconnect();
+        }
+      });
+
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

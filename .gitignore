@@ -1,0 +1,13 @@
+.dart_tool/
+.flutter_pub_cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+.packages
+__pycache__/
+*.py[cod]
+.venv/
+.env
+backend/storage/
+.pytest_cache/
+postgres_data/

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tommy Ariko — Mobile Preview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .phone-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phone-frame {
+      width: 393px;
+      height: 852px;
+      background: #000;
+      border-radius: 54px;
+      padding: 18px;
+      box-shadow:
+        0 0 0 2px #333,
+        0 0 0 4px #222,
+        0 30px 80px rgba(0,0,0,0.6),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 30px;
+      background: #000;
+      border-radius: 0 0 18px 18px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .phone-notch .speaker {
+      width: 40px;
+      height: 4px;
+      background: #222;
+      border-radius: 4px;
+    }
+
+    .phone-notch .camera {
+      width: 10px;
+      height: 10px;
+      background: #1a1a2e;
+      border-radius: 50%;
+      border: 1px solid #333;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+    }
+
+    .phone-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 0;
+      z-index: 1;
+    }
+
+    .phone-home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      background: #e0e0e0;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    .phone-btn {
+      position: absolute;
+      background: transparent;
+      z-index: 3;
+    }
+
+    .phone-btn.right-top {
+      right: -3px;
+      top: 160px;
+      width: 3px;
+      height: 80px;
+      background: #333;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .phone-btn.right-bottom {
+      right: -3px;
+      top: 260px;
+      width: 3px;
+      height: 60px;
+      background: #333;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .phone-btn.left-top {
+      left: -3px;
+      top: 180px;
+      width: 3px;
+      height: 55px;
+      background: #333;
+      border-radius: 2px 0 0 2px;
+    }
+
+    .label {
+      color: #999;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .refresh-btn {
+      background: #35000D;
+      color: #fff;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .refresh-btn:hover {
+      background: #5a0015;
+    }
+
+    .url-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .url-bar input {
+      background: #2a2a2a;
+      color: #ccc;
+      border: 1px solid #444;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      width: 260px;
+      outline: none;
+    }
+
+    .url-bar input:focus {
+      border-color: #666;
+    }
+
+    @media (max-width: 440px) {
+      .phone-frame {
+        width: 340px;
+        height: 740px;
+        padding: 14px;
+        border-radius: 44px;
+      }
+      .phone-screen {
+        border-radius: 30px;
+      }
+      .phone-notch {
+        width: 120px;
+        height: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-wrapper">
+    <div class="phone-frame">
+      <div class="phone-notch">
+        <div class="speaker"></div>
+        <div class="camera"></div>
+      </div>
+      <div class="phone-btn right-top"></div>
+      <div class="phone-btn right-bottom"></div>
+      <div class="phone-btn left-top"></div>
+      <div class="phone-screen">
+        <iframe id="app-iframe" src="http://localhost:8080" allow="geolocation *; camera *; microphone *"></iframe>
+      </div>
+      <div class="phone-home-indicator"></div>
+    </div>
+    <div class="url-bar">
+      <span class="label">📱</span>
+      <input type="text" id="url-input" value="http://localhost:8080" readonly>
+      <button class="refresh-btn" onclick="refreshApp()">↻ Обновить</button>
+    </div>
+  </div>
+
+  <script>
+    function refreshApp() {
+      const iframe = document.getElementById('app-iframe');
+      iframe.src = iframe.src;
+    }
+
+    document.getElementById('app-iframe').addEventListener('load', function() {
+      this.style.opacity = '1';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: tommy_ariko_warranty
+description: Mobile warranty activation app that grows into the Tommy Ariko marketplace.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  http_parser: ^4.1.2
+  image_picker: ^1.1.2
+  intl: ^0.20.1
+  flutter_riverpod: ^2.6.1
+  shared_preferences: ^2.3.5
+  url_launcher: ^6.3.1
+  google_sign_in: ^6.2.2
+  sign_in_with_apple: ^6.1.4
+  crypto: ^3.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
